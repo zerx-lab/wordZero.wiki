@@ -504,4 +504,4 @@ func MillimetersToTwips(mm float64) int
 
 ---
 
-更多详细信息和示例，请参考 [示例项目](./10-示例项目.md) 和 [examples 目录](../examples/)。 
+更多详细信息和示例，请参考 [示例项目](./10-示例项目) 和 [examples 目录](../examples/)。 
