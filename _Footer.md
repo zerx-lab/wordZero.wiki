@@ -4,8 +4,8 @@
 
 **WordZero** - 简单、强大的 Go 语言 Word 文档操作库
 
-[🏠 首页](Home) | [📖 文档](01-快速开始) | [🚀 API](09-API参考) | [💡 示例](10-示例项目) | [🐛 Issues](https://github.com/your-username/wordZero/issues)
+[🏠 首页](Home) | [📖 文档](01-快速开始) | [🚀 API](09-API参考) | [💡 示例](10-示例项目) | [🐛 Issues](https://github.com/ZeroHawkeye/wordZero/issues)
 
-📝 最后更新：2025年6月 | 🔧 版本：v1.0.0 | ⭐ [Star on GitHub](https://github.com/your-username/wordZero)
+📝 最后更新：2025年6月 | 🔧 版本：v1.0.0 | ⭐ [Star on GitHub](https://github.com/ZeroHawkeye/wordZero)
 
 </div> 

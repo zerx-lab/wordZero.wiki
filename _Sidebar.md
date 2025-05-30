@@ -22,6 +22,6 @@
 ---
 
 ### 🔗 外部链接
-- [GitHub仓库](https://github.com/your-username/wordZero)
-- [更新日志](https://github.com/your-username/wordZero/blob/main/CHANGELOG.md)
-- [示例代码](https://github.com/your-username/wordZero/tree/main/examples) 
+- [GitHub仓库](https://github.com/ZeroHawkeye/wordZero)
+- [更新日志](https://github.com/ZeroHawkeye/wordZero/blob/main/CHANGELOG.md)
+- [示例代码](https://github.com/ZeroHawkeye/wordZero/tree/main/examples) 
