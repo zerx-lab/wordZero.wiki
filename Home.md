@@ -2,6 +2,8 @@
 
 欢迎使用 WordZero - 一个简单、强大的 Go 语言 Word 文档操作库。本文档将指导您从入门到精通使用 WordZero。
 
+**中文文档** | [English Documentation](en-Home)
+
 ## 📚 文档结构
 
 本文档分为以下几个部分：
