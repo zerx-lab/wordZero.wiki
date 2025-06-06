@@ -333,4 +333,60 @@ This document provides a detailed overview of all features in the WordZero proje
 
 ---
 
+## 💡 Related Recommended Projects
+
+### Excel Document Operations - Excelize
+
+WordZero focuses on Word document processing. For Excel document operations, we recommend the most popular Go library in the industry:
+
+**[Excelize](https://github.com/qax-os/excelize)** ⭐ **19.2k+ GitHub Stars**
+
+- 📊 **Complete Excel Support**: All modern Excel formats including XLAM/XLSM/XLSX/XLTM/XLTX
+- 🎯 **Feature Rich**: Charts, pivot tables, images, formulas, styles, and complete functionality
+- 🚀 **High Performance**: Streaming read/write APIs optimized for large datasets
+- 💼 **Enterprise Grade**: Stable and reliable, widely used in production environments
+- 🔧 **Easy Integration**: Perfect complement to WordZero
+
+#### Combined Usage Example
+
+```go
+// Create comprehensive reports - Word + Excel
+import (
+    "github.com/ZeroHawkeye/wordZero/pkg/document"
+    "github.com/xuri/excelize/v2"
+)
+
+// Generate Word report cover and summary
+doc := document.New()
+doc.AddParagraph("Quarterly Data Analysis Report").SetStyle(style.StyleHeading1)
+doc.AddParagraph("Please refer to the attached Excel sheet for detailed data")
+
+// Generate detailed Excel data sheet
+xlsx := excelize.NewFile()
+xlsx.SetCellValue("Sheet1", "A1", "Quarter")
+xlsx.SetCellValue("Sheet1", "B1", "Sales")
+xlsx.SetCellValue("Sheet1", "C1", "Growth Rate")
+
+// Save files
+doc.Save("report.docx")
+xlsx.SaveAs("data.xlsx")
+```
+
+#### Feature Comparison
+
+| Feature Area | WordZero | Excelize |
+|--------------|----------|----------|
+| **Document Type** | Word documents (.docx) | Excel spreadsheets (.xlsx, etc.) |
+| **Core Strengths** | Text formatting, layout, templates | Data processing, charts, calculations |
+| **Use Cases** | Reports, documents, templates | Data analysis, spreadsheets, charts |
+| **Combined Value** | Complete Office document processing solution |
+
+### Complete Document Processing Ecosystem
+
+- **WordZero**: Word document creation, editing, template processing
+- **Excelize**: Excel spreadsheets, data analysis, charts
+- **Combined Use**: Build complete enterprise-level document automation solutions
+
+---
+
 This feature overview is regularly updated as new features are implemented. For the latest information, please check the [Changelog](../CHANGELOG.md) and [GitHub Issues](https://github.com/ZeroHawkeye/wordZero/issues).
