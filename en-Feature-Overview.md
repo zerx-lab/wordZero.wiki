@@ -65,6 +65,10 @@ This document provides a detailed overview of all features in the WordZero proje
 - [x] **Table structure management**
   - [x] Insert rows (at specified position, end, beginning)
   - [x] Delete rows (single row, multiple rows, specified range)
+  - [x] ✨ **Fix: Cell merge misalignment after dynamic row insertion**
+    - [x] Deep copy cell properties to avoid shared property pointers
+    - [x] Ensure cell independence for newly added rows
+    - [x] Maintain complete table structure consistency
 - [x] **Table copy and cut**: Complete table operation support
 - [x] **Table delete and clear**: Flexible cleanup operations
 

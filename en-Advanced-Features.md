@@ -59,19 +59,16 @@ toc.Update()
 
 ```go
 // Add default header
-header := doc.AddHeader()
-header.AddParagraph("Document Title - WordZero Guide")
+err := doc.AddHeader(document.HeaderFooterTypeDefault, "Document Title - WordZero Guide")
+if err != nil {
+    log.Printf("Failed to add header: %v", err)
+}
 
 // Add default footer with page numbers
-footer := doc.AddFooter()
-footerPara := footer.AddParagraph("")
-footerPara.AddFormattedText("Page ", nil)
-footerPara.AddPageNumber() // Insert page number field
-footerPara.AddFormattedText(" of ", nil)
-footerPara.AddTotalPages() // Insert total pages field
-
-// Center align footer
-footerPara.SetAlignment(document.AlignmentCenter)
+err = doc.AddFooterWithPageNumber(document.HeaderFooterTypeDefault, "", true)
+if err != nil {
+    log.Printf("Failed to add footer: %v", err)
+}
 ```
 
 ### Different Headers for First Page
@@ -81,20 +78,28 @@ footerPara.SetAlignment(document.AlignmentCenter)
 doc.SetDifferentFirstPage(true)
 
 // Add first page header
-firstHeader := doc.AddFirstPageHeader()
-firstHeader.AddParagraph("Cover Page Header")
+err := doc.AddHeader(document.HeaderFooterTypeFirst, "Cover Page Header")
+if err != nil {
+    log.Printf("Failed to add first page header: %v", err)
+}
 
 // Add regular header (for subsequent pages)
-header := doc.AddHeader()
-header.AddParagraph("Regular Header - Page Header")
+err = doc.AddHeader(document.HeaderFooterTypeDefault, "Regular Header - Page Header")
+if err != nil {
+    log.Printf("Failed to add header: %v", err)
+}
 
 // First page footer
-firstFooter := doc.AddFirstPageFooter()
-firstFooter.AddParagraph("First Page Footer")
+err = doc.AddFooter(document.HeaderFooterTypeFirst, "First Page Footer")
+if err != nil {
+    log.Printf("Failed to add first page footer: %v", err)
+}
 
 // Regular footer
-footer := doc.AddFooter()
-footer.AddParagraph("Regular Footer")
+err = doc.AddFooter(document.HeaderFooterTypeDefault, "Regular Footer")
+if err != nil {
+    log.Printf("Failed to add footer: %v", err)
+}
 ```
 
 ### Odd/Even Page Headers
@@ -103,6 +108,10 @@ footer.AddParagraph("Regular Footer")
 // Enable different odd/even page headers
 doc.SetDifferentOddEvenPages(true)
 
+// Note: The following methods are not available in the current version
+// Odd/Even page headers need to be implemented using HeaderFooterTypeEven constant
+
+/*
 // Odd page header (right pages)
 oddHeader := doc.AddOddPageHeader()
 oddHeader.AddParagraph("Chapter Title").SetAlignment(document.AlignmentRight)
@@ -118,6 +127,61 @@ oddFooter.AddParagraph("Odd Page Footer")
 // Even page footer  
 evenFooter := doc.AddEvenPageFooter()
 evenFooter.AddParagraph("Even Page Footer")
+*/
+
+// Current implementation would use:
+// err := doc.AddHeader(document.HeaderFooterTypeEven, "Even Page Header")
+```
+
+### Adding Headers
+
+```go
+// Add simple header
+err := doc.AddHeader(document.HeaderFooterTypeDefault, "Document Title - WordZero Demo")
+if err != nil {
+    log.Printf("Failed to add header: %v", err)
+}
+
+// Add header with page number
+err = doc.AddHeaderWithPageNumber(document.HeaderFooterTypeDefault, "Company Name - Internal Document", true)
+if err != nil {
+    log.Printf("Failed to add header: %v", err)
+}
+```
+
+### Adding Footers
+
+```go
+// Add footer
+err := doc.AddFooter(document.HeaderFooterTypeDefault, "© 2024 WordZero. All rights reserved.")
+if err != nil {
+    log.Printf("Failed to add footer: %v", err)
+}
+
+// Add footer with page number
+err = doc.AddFooterWithPageNumber(document.HeaderFooterTypeDefault, "Page", true)
+if err != nil {
+    log.Printf("Failed to add footer: %v", err)
+}
+```
+
+### Different First Page Headers/Footers
+
+```go
+// Set different first page
+doc.SetDifferentFirstPage(true)
+
+// First page header
+err := doc.AddHeader(document.HeaderFooterTypeFirst, "First Page Header")
+if err != nil {
+    log.Printf("Failed to add first page header: %v", err)
+}
+
+// First page footer
+err = doc.AddFooter(document.HeaderFooterTypeFirst, "First Page Footer")
+if err != nil {
+    log.Printf("Failed to add first page footer: %v", err)
+}
 ```
 
 ## 📝 Footnotes and Endnotes
@@ -384,23 +448,22 @@ func createAdvancedDocument() error {
     doc.SetDifferentFirstPage(true)
     
     // Add first page header
-    firstHeader := doc.AddFirstPageHeader()
-    firstHeader.AddParagraph("WordZero Advanced Features").SetStyle(style.StyleTitle)
+    err := doc.AddHeader(document.HeaderFooterTypeFirst, "WordZero Advanced Features")
+    if err != nil {
+        return fmt.Errorf("failed to add first page header: %v", err)
+    }
     
     // Add regular header
-    header := doc.AddHeader()
-    headerPara := header.AddParagraph("")
-    headerPara.AddFormattedText("WordZero Guide", &document.TextFormat{Bold: true})
-    headerPara.SetAlignment(document.AlignmentCenter)
+    err = doc.AddHeaderWithPageNumber(document.HeaderFooterTypeDefault, "WordZero Guide", false)
+    if err != nil {
+        return fmt.Errorf("failed to add header: %v", err)
+    }
     
     // Add footer with page numbers
-    footer := doc.AddFooter()
-    footerPara := footer.AddParagraph("")
-    footerPara.AddFormattedText("Page ", nil)
-    footerPara.AddPageNumber()
-    footerPara.AddFormattedText(" of ", nil)
-    footerPara.AddTotalPages()
-    footerPara.SetAlignment(document.AlignmentCenter)
+    err = doc.AddFooterWithPageNumber(document.HeaderFooterTypeDefault, "", true)
+    if err != nil {
+        return fmt.Errorf("failed to add footer: %v", err)
+    }
     
     // Document title
     title := doc.AddParagraph("Advanced Features Guide")
